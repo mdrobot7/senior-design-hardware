@@ -13,7 +13,20 @@ Delete this file in the new project and open it.
 
 Note: The "meta" key has been deleted in kicad_pro which will be put back on save.
 
-## Generating Gerber files
+
+## Generating Outputs
+
+The preferred method of generating output files is the `generate_outputs.sh` shell script. Use a `sh`-compatible terminal (Git Bash should work on Windows), and run `./generate_outputs.sh SevenSegPmod`. This will generate all the files listed below. You will need to install the Interactive HTML Bom plugin:
+
+1) Get to the project window, you may need to close the SCH and PCB files
+2) Open the `Plugin and Content Manager` tool
+3) Find the `Interactive HTML Bom` plugin and install it
+
+---
+
+If you wish to do any of this manually:
+
+### Generating Gerber files
 
 1) Open the PCB file, and click `File > Fabrication Outputs > Gerbers`.
 2) Make sure the `Output Directory` is `Gerber/`
@@ -22,25 +35,30 @@ Note: The "meta" key has been deleted in kicad_pro which will be put back on sav
 5) With the defaults selected, click `Generate Drill File` and `Generate Map File`
 6) Find the Gerber folder and create a Zip archive of its contents
 
-## Generating PDF schematics
+### Generating PDF schematics
 
 1) Open the SCH file, and click `File > Plot`
 2) With the defaults selected, click `Plot All Pages`
 
-## Generating HTML BOM
+### Generating HTML BOM
 
 1) Get to the project window, you may need to close the SCH and PCB files
 2) Open the `Plugin and Content Manager` tool
-3) Find the `Interactive HTML Bom` tool and install it
+3) Find the `Interactive HTML Bom` plugin and install it
 
 4) Open the PCB file and click the bright green HTML BOM icon in the toolbar.
 It should open an `InteractiveHtmlBom` dialog.
 5) The defaults will be loaded from `ibom.config.ini`, so just click `Generate BOM`.
 
-## Generating CSV BOM and importing into Digikey
+### Generating CSV BOM and importing into Digikey
 
 1) Open the SCH file and click the `.bom` generator icon in the toolbar
 2) Select `bom_csv_grouped_by_value` and click `Generate`. If the text box says `Success`, close the window.
 3) Open [https://www.digikey.com/ordering/shoppingcart](https://www.digikey.com/ordering/shoppingcart), and click Upload a File at the bottom. Select the generated csv file.
 4) Select the Quantity, Digikey, and Manufacturer part number columns, and ensure the first record row is correct.
 5) Click Add to cart
+
+
+### Final Outputs
+
+For a final project, there should be a: .csv, .html, .pdf, and .zip file generated as above. Make sure these stay up-to-date.

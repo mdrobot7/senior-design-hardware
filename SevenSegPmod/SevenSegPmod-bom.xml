@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/gregory/Documents/Research/Caravel/caravel_playground/SevenSegPmod/SevenSegPmod.kicad_sch</source>
-    <date>Sunday, March 17, 2024 at 09:24:56 PM</date>
+    <date>Monday, March 18, 2024 at 12:29:59 PM</date>
     <tool>Eeschema 7.0.10</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -444,10 +444,10 @@
   </libparts>
   <libraries>
     <library logical="74xx">
-      <uri>/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols//74xx.kicad_sym</uri>
+      <uri>/Applications/kicad/KiCad.app/Contents/SharedSupport/symbols//74xx.kicad_sym</uri>
     </library>
     <library logical="Device">
-      <uri>/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols//Device.kicad_sym</uri>
+      <uri>/Applications/kicad/KiCad.app/Contents/SharedSupport/symbols//Device.kicad_sym</uri>
     </library>
     <library logical="PartsLibrary">
       <uri>/Users/gregory/Documents/Research/Caravel/caravel_playground/SevenSegPmod/../PartsLibrary/PartsLibrary.kicad_sym</uri>

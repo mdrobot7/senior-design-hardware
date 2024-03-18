@@ -1,5 +1,9 @@
 .DS_Store
+
 fp-info-cache
 *-backups
-Gerber
+
+Gerbers
+
+_autosave-*
 ~*
