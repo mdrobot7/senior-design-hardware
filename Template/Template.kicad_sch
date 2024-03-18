@@ -1,0 +1,21 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 770aa367-ce6b-4b33-8f82-a8842eeaa68c)
+
+  (paper "A4")
+
+  (title_block
+    (title "TITLE HERE")
+    (date "DATE HERE")
+    (company "ISU Chip Fab")
+    (comment 1 "Author's Name")
+  )
+
+  (lib_symbols
+  )
+
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)
