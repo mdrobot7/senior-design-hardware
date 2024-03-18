@@ -1,3 +1,9 @@
+# ISU Chip Fab Hardware Projects
+
+These are all made using KiCAD 7+.
+
+## Creating a new project
+
 DO NOT OPEN the template project in KiCAD or commit updates to it.
 
 Instead, duplicate the Template folder and rename the folder 
@@ -5,3 +11,20 @@ and the Template.* files inside to the new project name.
 
 Delete this file in the new project and open it.
 
+Note: The "meta" key has been deleted in kicad_pro which will be put back on save.
+
+## Generating Gerber files
+
+1) Open the PCB file, and click `File > Fabrication Outputs > Gerbers`.
+2) Make sure the `Output Directory` is `Gerber/`
+3) With the defaults selected, click Plot
+4) Click `Generate Drill Files...`
+5) With the defaults selected, click `Generate Drill File` and `Generate Map File`
+6) Find the Gerber folder and create a Zip archive of its contents
+7) 
+
+## Generating PDF schematics
+
+## Generating HTML BOM
+
+## Generating CSV BOM and importing into Digikey

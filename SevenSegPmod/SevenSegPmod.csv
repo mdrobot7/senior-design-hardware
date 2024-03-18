@@ -1,0 +1,17 @@
+"Source:","/Users/gregory/Documents/Research/Caravel/caravel_playground/SevenSegPmod/SevenSegPmod.kicad_sch"
+"Date:","Sunday, March 17, 2024 at 09:24:56 PM"
+"Tool:","Eeschema 7.0.10"
+"Generator:","/Applications/KiCad/KiCad.app/Contents/SharedSupport/plugins/bom_csv_grouped_by_value.py"
+"Component Count:","12"
+
+"Collated Components:"
+
+"Item","Qty","Reference(s)","Value","LibPart","Footprint","Datasheet","DNP","Digikey","Part Number"
+"1","1","C1","10µF","Device:C","Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder","https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL10A106MQ8NNNC_Spec.pdf","","1276-1119-1-ND","CL10A106MQ8NNNC"
+"2","2","D1, D2","INND-TS40RCB","PartsLibrary:INND-TS40RCB","PartsLibrary:INND-TS40","https://www.inolux-corp.com/datasheet/Display/Through-Hole-Display/SingleDigit/INND-TS40%20Series_V1.0.pdf","","1830-1155-ND","INND-TS40RCB"
+"3","1","J1","PMOD_Male","PartsLibrary:PMOD_Male","PartsLibrary:PMOD_Male","https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5335/PHED-RSzzzG1ABOGA-C006_Drawing.pdf","","4324-PHED-RS012G1ABOGA-C006-ND","PHED-RS012G1ABOGA-C006"
+"4","1","J2","PMOD_Female","PartsLibrary:PMOD_Female","PartsLibrary:PMOD_Female","https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/937/Female_Headers.100_DS.pdf","","S5520-ND","PPTC062LJBN-RC"
+"5","2","R1, R3","10kΩ","PartsLibrary:YC158T","PartsLibrary:YC158T","https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-yc_tc_group_51_rohs_l.pdf","","13-YC158TJR-0710KLCT-ND","YC158TJR-0710KL"
+"6","2","R2, R4","1kΩ","PartsLibrary:YC248","PartsLibrary:YC248","https://www.yageo.com/upload/media/product/app/datasheet/rchip/pyu-yc_tc_group_51_rohs_l.pdf","","13-YC248-JR-071KLCT-ND","YC248-JR-071KL"
+"7","1","R5","1kΩ","Device:R_US","Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder","https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf","","311-1.00KHRCT-ND","RC0603FR-071KL"
+"8","2","U1, U2","74HC595","74xx:74HC595","Package_SO:TSSOP-16_4.4x5mm_P0.65mm","http://www.ti.com/lit/ds/symlink/sn74hc595.pdf","","296-SN74HCS595PWRCT-ND","SN74HCS595PWR"
