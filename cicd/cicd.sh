@@ -31,7 +31,7 @@ if [ -d Outputs ]; then
 
   IFS=$'\n'
   for i in $(ls -1 Outputs); do
-    if ! (echo "$VALID_REFS" | grep "$(basename "$i")") >/dev/null; then
+    if [ -d Outputs/"$i" ] && ! (echo "$VALID_REFS" | grep "$(basename "$i")") >/dev/null; then
       echo "Deleting $i"
       rm -rf Outputs/"$i"
     fi
