@@ -1,5 +1,7 @@
 # ISU Chip Fab Hardware Projects
 
+Generated Outputs: https://git-pages.ece.iastate.edu/isu-chip-fab/hardware/
+
 These are all made using KiCAD 7+.
 
 ## Creating a new project
@@ -11,12 +13,15 @@ and the Template.* files inside to the new project name.
 
 Delete this file in the new project and open it.
 
-Note: The "meta" key has been deleted in kicad_pro which will be put back on save.
+Note: The "meta" key has been deleted in kicad_pro file which will be put back on save.
 
 
 ## Generating Outputs
 
-The preferred method of generating output files is the `generate_outputs.sh` shell script. Use a `sh`-compatible terminal (Git Bash should work on Windows), and run `./generate_outputs.sh SevenSegPmod`. This will generate all the files listed below. You will need to install the Interactive HTML Bom plugin:
+Output generation is configured on CICD. Every commit, new outputs are generated (if possible).
+The latest branch and tags are saved and available at https://git-pages.ece.iastate.edu/isu-chip-fab/hardware/
+
+If you wish to generate these locally, the preferred method of generating output files is the `generate_outputs.sh` shell script. Use a `sh`-compatible terminal (Git Bash should work on Windows), and run `./generate_outputs.sh SevenSegPmod`. This will generate all the files listed below. You will need to install the Interactive HTML Bom plugin:
 
 1) Get to the project window, you may need to close the SCH and PCB files
 2) Open the `Plugin and Content Manager` tool
@@ -24,7 +29,7 @@ The preferred method of generating output files is the `generate_outputs.sh` she
 
 ---
 
-If you wish to do any of this manually:
+If you wish to do any of this manually via the GUI:
 
 ### Generating Gerber files
 
