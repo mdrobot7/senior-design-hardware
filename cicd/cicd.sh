@@ -64,6 +64,7 @@ fi
 
 if [ "x$PROJECTS" = "x" ]; then
   echo "No projects to generate. Done."
+  python3 cicd/generate_index.py
   mv Outputs public
   exit 0
 else

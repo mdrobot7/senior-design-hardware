@@ -15,6 +15,7 @@ refs.sort(key=lambda r: refs_date_map[r], reverse=True)
 
 def create_files_list(ref, project):
   files = os.listdir(os.path.join('Outputs', ref, project))
+  files.sort()
   
   # Make readme come first and hash come last
   files.insert(0, files.pop(files.index('README.md')))
