@@ -1,8 +1,10 @@
 .DS_Store
+__pycache__
 
 fp-info-cache
 *-backups
 
+Outputs
 Gerbers
 
 _autosave-*
