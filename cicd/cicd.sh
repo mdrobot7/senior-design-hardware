@@ -16,7 +16,7 @@ hash_project() {
 
 
 # Download the package contents from the last job, if available
-(curl -L "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.zip?job_token=$CI_JOB_TOKEN" > Outputs.zip && unzip Outputs.zip) >/dev/null 2>/dev/null || echo "Prior version not found"
+(curl -L "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" | tar xz) >/dev/null 2>/dev/null || echo "Prior version not found"
 
 # Delete old outputs for this ref
 OUTPUT_DIR="Outputs/$CI_COMMIT_REF_NAME"
@@ -100,7 +100,7 @@ unset IFS
 python3 cicd/generate_index.py
 
 # Archive the Outputs folder
-zip -r Outputs.zip Outputs
+tar czf Outputs.tar.gz Outputs
 
 # Move the Outputs folder to public for Gitlab pages
 mv Outputs public
@@ -126,9 +126,9 @@ def delete_if_exists():
 delete_if_exists()
 
 # Upload the new package
-with open('Outputs.zip', 'rb') as f:
+with open('Outputs.tar.gz', 'rb') as f:
   data = f.read()
 
-with urlopen(Request(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.zip?job_token=$CI_JOB_TOKEN', data=data, method='PUT')) as f:
+with urlopen(Request(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN', data=data, method='PUT')) as f:
   print(f.read())
 EOF
