@@ -23,7 +23,7 @@ def create_files_list(ref, project):
   
   def extra(file):
     if file.endswith('.wrl'):
-      return f'&nbsp;&nbsp;<a class="3d-view" href="{os.path.join(ref, project, file)}">3D Viewer</a>'
+      return f'&nbsp;&nbsp;<a class="model-view" href="{os.path.join(ref, project, file)}">3D Viewer</a>'
     return ''
   
   return '\n'.join(f'<li><a href="{os.path.join(ref, project, file)}">{file}</a>{extra(file)}</li>' for file in files)
@@ -65,7 +65,7 @@ out = f"""\
     <hr>
   	{project_str}
     <script>
-      document.querySelectorAll('.3d-view').forEach(a => a.href=window.location.href + '/' + a.href)
+      document.querySelectorAll('.model-view').forEach(a => a.href='https://3dviewer.net/index.html#model=' + a.href)
     </script>
   </body>
 </html>"""
