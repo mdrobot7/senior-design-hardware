@@ -2871,7 +2871,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1bf57502-6830-4edc-81a7-c81f1ab4fb4c)
   )
-  (label "mprj_io[33]" (at 66.04 140.97 0) (fields_autoplaced)
+  (label "mprj_io[33]" (at 66.04 148.59 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 1dc896d3-33ae-4add-8639-efb3c9387a73)
   )
@@ -2903,7 +2903,7 @@
     (effects (font (size 1.27 1.27)) (justify right bottom))
     (uuid 2e98ee63-28c9-475c-a219-08886698f573)
   )
-  (label "mprj_io[34]" (at 66.04 143.51 0) (fields_autoplaced)
+  (label "mprj_io[34]" (at 66.04 146.05 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 304be967-d07b-4dd3-9a72-31950496b0e8)
   )
@@ -3047,7 +3047,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 6106ef21-243d-49e5-a649-b9c8b2de9579)
   )
-  (label "mprj_io[37]" (at 66.04 151.13 0) (fields_autoplaced)
+  (label "mprj_io[37]" (at 66.04 138.43 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 629bb897-8b14-4826-ac3a-f8af3f228ee9)
   )
@@ -3171,7 +3171,7 @@
     (effects (font (size 1.27 1.27)) (justify right bottom))
     (uuid a33409b2-4589-4d1e-b4a7-f193d1770496)
   )
-  (label "mprj_io[35]" (at 66.04 146.05 0) (fields_autoplaced)
+  (label "mprj_io[35]" (at 66.04 143.51 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid a3672535-ff7c-406b-84c2-00328522a54e)
   )
@@ -3191,7 +3191,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid adc1eab0-c5e0-4fda-a5e2-3a905fcdffb8)
   )
-  (label "mprj_io[32]" (at 66.04 138.43 0) (fields_autoplaced)
+  (label "mprj_io[32]" (at 66.04 151.13 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid afc53cf9-6faa-4580-a890-e01d9cb2daf8)
   )
@@ -3335,7 +3335,7 @@
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid eecce657-29be-4058-9369-48a7eede82d8)
   )
-  (label "mprj_io[36]" (at 66.04 148.59 0) (fields_autoplaced)
+  (label "mprj_io[36]" (at 66.04 140.97 0) (fields_autoplaced)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid f20fec45-8c5a-4c95-a4d8-43bec14436e1)
   )
@@ -3659,7 +3659,7 @@
   (symbol (lib_id "PartsLibrary:PMOD_Female") (at 132.08 99.06 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 13213779-d4d7-42fd-b307-20b577787161)
-    (property "Reference" "J5" (at 133.35 87.63 0)
+    (property "Reference" "J4" (at 133.35 87.63 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "PMOD_Female" (at 133.35 90.17 0)
@@ -3686,7 +3686,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J5") (unit 1)
+          (reference "J4") (unit 1)
         )
       )
     )
@@ -3909,7 +3909,7 @@
   )
 
   (symbol (lib_id "Switch:SW_Push") (at 64.77 179.07 90) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (in_bom yes) (on_board yes) (dnp no)
     (uuid 260718dc-c428-4de2-abe0-3b1ae3abba24)
     (property "Reference" "SW1" (at 66.04 177.8 90)
       (effects (font (size 1.27 1.27)) (justify right))
@@ -4055,7 +4055,7 @@
   (symbol (lib_id "PartsLibrary:PMOD_Female") (at 132.08 53.34 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 3035e425-c80a-4895-b815-7cc46970822e)
-    (property "Reference" "J3" (at 133.35 41.91 0)
+    (property "Reference" "J2" (at 133.35 41.91 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "PMOD_Female" (at 133.35 44.45 0)
@@ -4082,7 +4082,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J3") (unit 1)
+          (reference "J2") (unit 1)
         )
       )
     )
@@ -4167,7 +4167,7 @@
   (symbol (lib_id "Connector:Conn_01x02_Pin") (at 267.97 134.62 270) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 343c8d17-7736-4de5-8ae6-8b4ab26e9d14)
-    (property "Reference" "J1" (at 265.43 132.715 90)
+    (property "Reference" "J6" (at 265.43 132.715 90)
       (effects (font (size 1.27 1.27)) (justify left))
     )
     (property "Value" "Conn_01x02_Pin" (at 262.89 134.62 0)
@@ -4184,7 +4184,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J1") (unit 1)
+          (reference "J6") (unit 1)
         )
       )
     )
@@ -4498,7 +4498,7 @@
     )
   )
 
-  (symbol (lib_id "Switch:SW_DIP_x06") (at 57.15 146.05 0) (unit 1)
+  (symbol (lib_id "Switch:SW_DIP_x06") (at 57.15 146.05 0) (mirror y) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid 698f3a04-11af-4732-88f2-60f3eaa8cd4c)
     (property "Reference" "SW2" (at 57.15 130.81 0)
@@ -4680,7 +4680,7 @@
   (symbol (lib_name "PMOD_Female_1") (lib_id "PartsLibrary:PMOD_Female") (at 132.08 30.48 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid 77d0c268-5ae4-448e-ae01-7d0d8b9d8b21)
-    (property "Reference" "J2" (at 133.35 19.05 0)
+    (property "Reference" "J1" (at 133.35 19.05 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "PMOD_Female" (at 133.35 21.59 0)
@@ -4713,7 +4713,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J2") (unit 1)
+          (reference "J1") (unit 1)
         )
       )
     )
@@ -5409,7 +5409,7 @@
   )
 
   (symbol (lib_id "Connector:Conn_01x06_Pin") (at 86.36 143.51 0) (mirror y) (unit 1)
-    (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
+    (in_bom yes) (on_board yes) (dnp no)
     (uuid cdfbd77e-229a-4457-90d2-d4c151819014)
     (property "Reference" "J7" (at 85.725 133.35 0)
       (effects (font (size 1.27 1.27)))
@@ -5478,7 +5478,7 @@
   (symbol (lib_id "PartsLibrary:PMOD_Female") (at 132.08 76.2 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid d3f44baa-f947-43e2-aa46-a7d077994525)
-    (property "Reference" "J4" (at 133.35 64.77 0)
+    (property "Reference" "J3" (at 133.35 64.77 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "PMOD_Female" (at 133.35 67.31 0)
@@ -5505,7 +5505,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J4") (unit 1)
+          (reference "J3") (unit 1)
         )
       )
     )
@@ -5777,7 +5777,7 @@
   (symbol (lib_id "PartsLibrary:PMOD_Female") (at 132.08 121.92 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced)
     (uuid fbb246a1-5585-435b-9bd5-f1fe94326483)
-    (property "Reference" "J6" (at 133.35 110.49 0)
+    (property "Reference" "J5" (at 133.35 110.49 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Value" "PMOD_Female" (at 133.35 113.03 0)
@@ -5804,7 +5804,7 @@
     (instances
       (project "CaravelPmod"
         (path "/fe25e211-f62a-43e3-984d-230db9f0b92d"
-          (reference "J6") (unit 1)
+          (reference "J5") (unit 1)
         )
       )
     )
