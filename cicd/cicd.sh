@@ -23,7 +23,6 @@ download() {
 
 # The package containing all 3d models is ginormous. Fetch only models we use and cache them in the outputs tarball
 fetch_models() {
-  ls -alR .
   if [ -d models ]; then
     mv models old_models
   fi
@@ -37,9 +36,7 @@ fetch_models() {
     for i in $MODELS; do
       if [ ! -f "models/$i" ]; then
         mkdir -p "$(dirname "models/$i")"
-        
-        ls -alR old_models
-        
+                
         if [ -f "old_models/$i" ]; then
           echo "Using $i"
           mv "old_models/$i" "models/$i"
@@ -58,7 +55,7 @@ fetch_models() {
 
 # Download the package contents from the last job, if available
 rm -rf Outputs
-(download "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" Outputs.tar.gz && tar xzf Outputs.tar.gz) || echo "Prior version not found"
+(download "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" Outputs.tar.gz && tar xzf Outputs.tar.gz) >/dev/null 2>/dev/null || echo "Prior version not found"
 rm -f Outputs.tar.gz || true
 
 
