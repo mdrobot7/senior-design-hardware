@@ -2,7 +2,7 @@ stages:          # List of stages for jobs, and their order of execution
   - deploy
 
 pages:       # This job runs in the build stage, which runs first.
-  image: kicad/kicad:8.0.1
+  image: git.ece.iastate.edu:5050/isu-chip-fab/kicad:latest
   resource_group: outputs_archiver
   stage: deploy
   script:

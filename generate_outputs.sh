@@ -55,9 +55,13 @@ if [ "x$KICAD_PLUGINS" = "x" ] || [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_valu
   KICAD_PLUGINS=/Applications/KiCad/KiCad.app/Contents/SharedSupport/plugins
   
   if [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_value.py" ]; then
-    echo "Error: Could not find the KiCad plugin dir with bom_csv_grouped_by_value.py."
-    echo "Please set KICAD_PLUGINS variable to the path to the kicad builtin plugins"
-    exit 1
+    KICAD_PLUGINS=/usr/share/kicad/plugins
+  
+    if [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_value.py" ]; then
+      echo "Error: Could not find the KiCad plugin dir with bom_csv_grouped_by_value.py."
+      echo "Please set KICAD_PLUGINS variable to the path to the kicad builtin plugins"
+      exit 1
+    fi
   fi
 fi
 
@@ -69,11 +73,15 @@ BOM_CSV_PY="$KICAD_PLUGINS/bom_csv_grouped_by_value.py"
 if [ "x$KICAD_THIRDPARTY" = "x" ] || [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
   KICAD_THIRDPARTY=~/Documents/KiCad/$KICAD_VERSION/3rdparty
   
-  if [ ! -d "$KICAD_THIRDPARTY/plugins" ]; then
-    echo "Error: Could not find the KiCad thirdparty folder with plugins/org_openscopeproject_InteractiveHtmlBom."
-    echo "Please ensure the Interactive HTML Bom plugin is installed or"
-    echo "set KICAD_THIRDPARTY variable to the path to the kicad 3rdparty folder"
-    exit 1
+  if [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
+    KICAD_THIRDPARTY=~/.local/share/kicad/$KICAD_VERSION/3rdparty
+  
+    if [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
+      echo "Error: Could not find the KiCad thirdparty folder with plugins/org_openscopeproject_InteractiveHtmlBom."
+      echo "Please ensure the Interactive HTML Bom plugin is installed or"
+      echo "set KICAD_THIRDPARTY variable to the path to the kicad 3rdparty folder"
+      exit 1
+    fi
   fi
 fi
 
