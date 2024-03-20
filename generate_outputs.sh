@@ -139,4 +139,4 @@ zip -r - "$GERBER_DIR" > "$OUTPUT_PREFIX-gerbers.zip" 2>/dev/null
 "$KICAD_CLI" pcb export vrml "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-model.wrl"
 
 # Generate PCB Layout PDF
-"$KICAD_CLI" pcb export pdf "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-pcb.pdf"
+"$KICAD_CLI" pcb export pdf "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-pcb.pdf" -l "F.Cu,B.Cu"
