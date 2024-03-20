@@ -3,9 +3,6 @@ IBOM_VERSION=v2.9.0
 
 set -e
 
-CI_COMMIT_REF_NAME=master
-CI_COMMIT_SHA=323232
-
 PACKAGE_NAME=outputs_archive
 PACKAGE_VERSION=latest
 
