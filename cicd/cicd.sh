@@ -37,6 +37,8 @@ fetch_models() {
       if [ ! -f "models/$i" ]; then
         mkdir -p "$(dirname "models/$i")"
         
+        ls -alR old_models
+        
         if [ -f "old_models/$i" ]; then
           echo "Using $i"
           mv "old_models/$i" "models/$i"
