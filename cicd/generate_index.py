@@ -21,7 +21,12 @@ def create_files_list(ref, project):
   files.insert(0, files.pop(files.index('README.md')))
   files.append(files.pop(files.index('project_hash')))
   
-  return '\n'.join(f'<li><a href="{os.path.join(ref, project, file)}">{file}</a></li>' for file in files)
+  def extra(file):
+    if file.endswith('.wrl'):
+      return f'&nbsp;&nbsp;<a class="3d-view" href="{os.path.join(ref, project, file)}">3D Viewer</a>'
+    return ''
+  
+  return '\n'.join(f'<li><a href="{os.path.join(ref, project, file)}">{file}</a>{extra(file)}</li>' for file in files)
 
 def create_ref_block(ref, project):
   return f"""\
@@ -59,6 +64,9 @@ out = f"""\
   	<h1>ISU Chip Fab Hardware Outputs</h1>
     <hr>
   	{project_str}
+    <script>
+      document.querySelectorAll('.3d-view').forEach(a => a.href=window.location.href + '/' + a.href)
+    </script>
   </body>
 </html>"""
 

@@ -18,7 +18,10 @@ hash_project() {
 # Download the package contents from the last job, if available
 (python3 -c "from urllib.request import urlretrieve;urlretrieve(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.zip?job_token=$CI_JOB_TOKEN', 'Outputs.zip')" && unzip Outputs.zip) >/dev/null 2>/dev/null || echo "Prior version not found"
 
-
+# Delete old outputs for this ref
+OUTPUT_DIR="Outputs/$CI_COMMIT_REF_NAME"
+rm -rf "$OUTPUT_DIR"
+mkdir -p "$OUTPUT_DIR"
 
 # Find all project directories which contain a .kicad_pro file
 PROJECTS=$(find . -name "*.kicad_pro" -and ! -name "Template.kicad_pro" -exec dirname {} \;)
@@ -72,10 +75,7 @@ else
 fi
 
 
-# Delete old outputs for this ref
-OUTPUT_DIR="Outputs/$CI_COMMIT_REF_NAME"
-rm -rf "$OUTPUT_DIR"
-mkdir -p "$OUTPUT_DIR"
+
 
 
 # Grab some missing dependencies
