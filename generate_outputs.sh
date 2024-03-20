@@ -134,3 +134,9 @@ export INTERACTIVE_HTML_BOM_NO_DISPLAY=1
 
 # Compress Gerber files
 zip -r - "$GERBER_DIR" > "$OUTPUT_PREFIX-gerbers.zip" 2>/dev/null
+
+# Generate 3D model wrl
+"$KICAD_CLI" pcb export vrml "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-model.wrl"
+
+# Generate PCB Layout PDF
+"$KICAD_CLI" pcb export pdf "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-pcb.pdf"
