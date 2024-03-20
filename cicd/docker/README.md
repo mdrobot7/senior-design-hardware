@@ -11,7 +11,7 @@ docker login git.ece.iastate.edu:5050
 
 3) Build and push the image
 ```
-docker build --push -t git.ece.iastate.edu:5050/isu-chip-fab/hardware/kicad:latest - < kicad.Dockerfile
+docker build --platform linux/amd64 --push -t git.ece.iastate.edu:5050/isu-chip-fab/hardware/kicad:latest - < Dockerfile
 ```
 
 ## Using
