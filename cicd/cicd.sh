@@ -131,6 +131,8 @@ fi
 
 fetch_models
 
+export KICAD6_3DMODEL_DIR=$(pwd)/Outputs/models
+export KICAD7_3DMODEL_DIR=$(pwd)/Outputs/models
 export KICAD8_3DMODEL_DIR=$(pwd)/Outputs/models
 export KICAD_THIRDPARTY=$(pwd)
 export KICAD_PLUGINS=$(pwd)
