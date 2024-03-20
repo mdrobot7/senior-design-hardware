@@ -455,7 +455,7 @@
       (net 28 "/S2B") (pinfunction "B") (pintype "passive") (tstamp 956aaf39-c7da-422d-95d9-dc5e0a98ebd7))
     (pad "10" thru_hole oval (at -5.08 -3.76 270) (size 1.2 2) (drill 0.8) (layers "*.Cu" "*.Mask")
       (net 29 "/S2A") (pinfunction "A") (pintype "passive") (tstamp 547186a6-e8a1-4bb5-b74d-4b7c6f96e63e))
-    (model "${KIPRJMOD}/../PartsLibrary/PartsLibrary.models/7seg.step"
+    (model "${KIPRJMOD}/../PartsLibrary/PartsLibrary.models/7Seg.step"
       (offset (xyz 0 0 0))
       (scale (xyz 0.99 0.8 1.3))
       (rotate (xyz -90 0 180))
@@ -814,7 +814,7 @@
       (net 19 "/S1B") (pinfunction "B") (pintype "passive") (tstamp b073eb54-f2ca-4c51-8d1b-641856550f1e))
     (pad "10" thru_hole oval (at -5.08 -3.76 270) (size 1.2 2) (drill 0.8) (layers "*.Cu" "*.Mask")
       (net 20 "/S1A") (pinfunction "A") (pintype "passive") (tstamp 07d25a7d-2e1e-49a7-a8cd-de690d2e4949))
-    (model "${KIPRJMOD}/../PartsLibrary/PartsLibrary.models/7seg.step"
+    (model "${KIPRJMOD}/../PartsLibrary/PartsLibrary.models/7Seg.step"
       (offset (xyz 0 0 0))
       (scale (xyz 0.99 0.8 1.3))
       (rotate (xyz -90 0 180))

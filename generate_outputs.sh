@@ -135,7 +135,7 @@ export INTERACTIVE_HTML_BOM_NO_DISPLAY=1
 "$KICAD_PYTHON" "$IBOM_PY" "$FILE_PREFIX.kicad_pcb" --no-browser --checkboxes Placed --dest-dir "Outputs" --name-format "%f-bom" --include-nets  --include-tracks --extra-data-file "$OUTPUT_PREFIX-bom.xml" --highlight-pin1 selected --show-fields "Value,Digikey" --group-fields "Value,Digikey"
 
 # Generate Gerber files
-"$KICAD_CLI" pcb export gerbers "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" --no-protel-ext -l "F.Cu,B.Cu,B.Paste,F.Paste,B.SilkS,F.SilkS,B.Mask,F.Mask,Edge.Cuts"
+"$KICAD_CLI" pcb export gerbers "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" -l "F.Cu,B.Cu,B.Paste,F.Paste,B.SilkS,F.SilkS,B.Mask,F.Mask,Edge.Cuts"
 
 # Generate Drill files
 "$KICAD_CLI" pcb export drill "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" --excellon-separate-th --generate-map --map-format gerberx2

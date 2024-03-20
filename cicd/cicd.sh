@@ -31,7 +31,7 @@ fetch_models() {
   
   IFS=$'\n'
   for pcb in $(find . -name "*.kicad_pcb"); do
-    MODELS=$(cat $pcb | grep 'model "${KICAD6_3DMODEL_DIR}' | sed 's| *(model "${KICAD6_3DMODEL_DIR}/\(.*\)"|\1|g')
+    MODELS=$(cat $pcb | grep 'model "${KICAD[0-9]_3DMODEL_DIR}' | sed 's| *(model "${KICAD[0-9]_3DMODEL_DIR}/\(.*\)"|\1|g')
   
     for i in $MODELS; do
       if [ ! -f "Outputs/models/$i" ]; then
@@ -131,7 +131,7 @@ fi
 
 fetch_models
 
-export KICAD6_3DMODEL_DIR=$(pwd)/Outputs/models
+export KICAD8_3DMODEL_DIR=$(pwd)/Outputs/models
 export KICAD_THIRDPARTY=$(pwd)
 export KICAD_PLUGINS=$(pwd)
 
