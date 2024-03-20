@@ -16,7 +16,7 @@ hash_project() {
 
 
 # Download the package contents from the last job, if available
-(python3 -c "from urllib.request import urlretrieve;urlretrieve(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.zip?job_token=$CI_JOB_TOKEN', 'Outputs.zip')" && unzip Outputs.zip) >/dev/null 2>/dev/null || echo "Prior version not found"
+(curl -L "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.zip?job_token=$CI_JOB_TOKEN" > Outputs.zip && unzip Outputs.zip) >/dev/null 2>/dev/null || echo "Prior version not found"
 
 # Delete old outputs for this ref
 OUTPUT_DIR="Outputs/$CI_COMMIT_REF_NAME"
@@ -73,27 +73,6 @@ if [ "x$PROJECTS" = "x" ]; then
 else
   echo "Projects to generate: " $PROJECTS
 fi
-
-
-
-
-
-# Grab some missing dependencies
-
-# Grab Kicad scripts missing in docker container
-python3 -c "from urllib.request import urlretrieve; urlretrieve('https://gitlab.com/kicad/code/kicad/-/raw/$KICAD_VERSION/eeschema/python_scripts/bom_csv_grouped_by_value.py?ref_type=tags', 'bom_csv_grouped_by_value.py')"
-python3 -c "from urllib.request import urlretrieve; urlretrieve('https://gitlab.com/kicad/code/kicad/-/raw/$KICAD_VERSION/eeschema/python_scripts/kicad_netlist_reader.py?ref_type=tags', 'kicad_netlist_reader.py')"
-python3 -c "from urllib.request import urlretrieve; urlretrieve('https://gitlab.com/kicad/code/kicad/-/raw/$KICAD_VERSION/eeschema/python_scripts/kicad_utils.py?ref_type=tags', 'kicad_utils.py')"
-
-# Grab HTML BOM plugin
-python3 -c "from urllib.request import urlretrieve; urlretrieve('https://github.com/openscopeproject/InteractiveHtmlBom/releases/download/$IBOM_VERSION/InteractiveHtmlBom.zip', 'InteractiveHtmlBom.zip')"
-rm -rf plugins
-mkdir -p plugins
-unzip InteractiveHtmlBom.zip >/dev/null
-mv InteractiveHtmlBom plugins/org_openscopeproject_InteractiveHtmlBom/
-
-export KICAD_PLUGINS=$(pwd)
-export KICAD_THIRDPARTY=$(pwd)
 
 
 # Generate all outputs
