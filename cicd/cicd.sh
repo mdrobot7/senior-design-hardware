@@ -23,40 +23,39 @@ download() {
 
 # The package containing all 3d models is ginormous. Fetch only models we use and cache them in the outputs tarball
 fetch_models() {
-  if [ -d Outputs/models ]; then
-    mv Outputs/models Outputs/old_models
+  if [ -d models ]; then
+    mv models old_models
   fi
   
-  mkdir -p Output/models
+  mkdir -p models
   
   IFS=$'\n'
   for pcb in $(find . -name "*.kicad_pcb"); do
     MODELS=$(cat $pcb | grep 'model "${KICAD[0-9]_3DMODEL_DIR}' | sed 's| *(model "${KICAD[0-9]_3DMODEL_DIR}/\(.*\)"|\1|g')
   
     for i in $MODELS; do
-      if [ ! -f "Outputs/models/$i" ]; then
-        mkdir -p "$(dirname "Outputs/models/$i")"
+      if [ ! -f "models/$i" ]; then
+        mkdir -p "$(dirname "models/$i")"
         
-        if [ -f "Outputs/old_models/$i" ]; then
+        if [ -f "old_models/$i" ]; then
           echo "Using $i"
-          mv "Outputs/old_models/$i" "Outputs/models/$i"
+          mv "old_models/$i" "models/$i"
         else
           echo "Downloading $i"
-          download "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/$KICAD_VERSION/$i?ref_type=tags" "Outputs/models/$i"
+          download "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/$KICAD_VERSION/$i?ref_type=tags" "models/$i"
         fi
       fi
     done
   done
   unset IFS
   
-  rm -rf Output/old_models
+  rm -rf old_models
 }
 
 
 # Download the package contents from the last job, if available
 rm -rf Outputs
 (download "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" > Outputs.tar.gz | tar xzf Outputs.tar.gz) >/dev/null 2>/dev/null || echo "Prior version not found"
-
 rm -f Outputs.tar.gz || true
 
 
@@ -131,9 +130,9 @@ fi
 
 fetch_models
 
-export KICAD6_3DMODEL_DIR=$(pwd)/Outputs/models
-export KICAD7_3DMODEL_DIR=$(pwd)/Outputs/models
-export KICAD8_3DMODEL_DIR=$(pwd)/Outputs/models
+export KICAD6_3DMODEL_DIR=$(pwd)/models
+export KICAD7_3DMODEL_DIR=$(pwd)/models
+export KICAD8_3DMODEL_DIR=$(pwd)/models
 export KICAD_THIRDPARTY=$(pwd)
 export KICAD_PLUGINS=$(pwd)
 
@@ -159,14 +158,11 @@ unset IFS
 
 python3 cicd/generate_index.py
 
-# Archive the Outputs folder
-tar czf Outputs.tar.gz Outputs
+# Archive the Outputs folder and models folder
+tar czf Outputs.tar.gz Outputs models
 
 # Move the Outputs folder to public for Gitlab pages
 mv Outputs public
-
-# And remove the 3d models, we don't need those on pages
-rm -rf public/models
 
 # Upload Outputs, deleting old versions if needed
 python3 <<EOF
