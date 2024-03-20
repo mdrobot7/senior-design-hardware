@@ -1,7 +1,8 @@
 import os
 import subprocess
 
-refs = [d for d in os.listdir('Outputs') if d != 'index.html']
+refs = [d for d in os.listdir('Outputs') if d != 'index.html' and d != 'models']
+
 def get_date_for_ref(ref):
   try:
     return subprocess.check_output(['git', 'show', '--no-patch', "--date=format:%Y-%m-%d %H:%M:%S", '--format=%cd', ref, '--'], encoding='ascii').strip()
