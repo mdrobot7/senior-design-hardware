@@ -14,8 +14,10 @@ refs_date_map = {ref: get_date_for_ref(ref) for ref in refs}
 
 refs.sort(key=lambda r: refs_date_map[r], reverse=True)
 
-def create_files_list(ref, project):
-  files = os.listdir(os.path.join('Outputs', ref, project))
+def create_files_list(ref, project, commit_hash):
+  commit_dir = os.path.join(ref, commit_hash, project)
+  
+  files = os.listdir(os.path.join('Outputs', commit_dir))
   files.sort()
   
   # Make readme come first and hash come last
@@ -24,21 +26,23 @@ def create_files_list(ref, project):
   
   def extra(file):
     if file.endswith('.wrl'):
-      return f'&nbsp;&nbsp;<a class="model-view" href="{os.path.join(ref, project, file)}">3D Viewer</a>'
+      return f'&nbsp;&nbsp;<a class="model-view" href="{os.path.join(commit_dir, file)}">3D Viewer</a>'
     return ''
   
-  return '\n'.join(f'<li><a href="{os.path.join(ref, project, file)}">{file}</a>{extra(file)}</li>' for file in files)
+  return '\n'.join(f'<li><a href="{os.path.join(commit_dir, file)}">{file}</a>{extra(file)}</li>' for file in files)
 
 def create_ref_block(ref, project):
+  commit_hash = os.listdir(os.path.join('Outputs', ref))[0]
+  
   return f"""\
-<b>{ref} ({refs_date_map[ref]})</b><br>
+<b>{ref} ({commit_hash[:8]} @ {refs_date_map[ref]})</b><br>
 <ul style="left:1em;position:relative;">
-{create_files_list(ref, project)}
+{create_files_list(ref, project, commit_hash)}
 </ul>"""
 
 project_refs_map = {}
 for ref in refs:
-  projects = os.listdir(os.path.join('Outputs', ref))
+  projects = os.listdir(os.path.join('Outputs', ref, os.listdir(os.path.join('Outputs', ref))[0]))
   for project in projects:
     if project not in project_refs_map:
       project_refs_map[project] = []

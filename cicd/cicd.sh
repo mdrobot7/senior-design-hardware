@@ -3,6 +3,9 @@ IBOM_VERSION=v2.9.0
 
 set -e
 
+CI_COMMIT_REF_NAME=master
+CI_COMMIT_SHA=323232
+
 PACKAGE_NAME=outputs_archive
 PACKAGE_VERSION=latest
 
@@ -75,8 +78,9 @@ download https://gitlab.com/kicad/code/kicad/-/raw/$KICAD_VERSION/eeschema/pytho
 
 
 # Delete old outputs for this ref
-OUTPUT_DIR="Outputs/$CI_COMMIT_REF_NAME"
-rm -rf "$OUTPUT_DIR"
+OUTPUT_REF_DIR="Outputs/$CI_COMMIT_REF_NAME"
+OUTPUT_DIR="$OUTPUT_REF_DIR/$CI_COMMIT_SHA"
+rm -rf "$OUTPUT_REF_DIR"
 mkdir -p "$OUTPUT_DIR"
 
 # Find all project directories which contain a .kicad_pro file
