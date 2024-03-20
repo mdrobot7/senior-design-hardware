@@ -58,7 +58,7 @@ fetch_models() {
 
 # Download the package contents from the last job, if available
 rm -rf Outputs
-(download "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" > Outputs.tar.gz | tar xzf Outputs.tar.gz) >/dev/null 2>/dev/null || echo "Prior version not found"
+(download "https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/generic/$PACKAGE_NAME/$PACKAGE_VERSION/Outputs.tar.gz?job_token=$CI_JOB_TOKEN" > Outputs.tar.gz && tar xzf Outputs.tar.gz) >/dev/null 2>/dev/null || echo "Prior version not found"
 rm -f Outputs.tar.gz || true
 
 
