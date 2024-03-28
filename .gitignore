@@ -3,6 +3,7 @@ __pycache__
 
 fp-info-cache
 *-backups
+*.bak
 
 Outputs
 Gerbers
