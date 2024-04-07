@@ -132,7 +132,7 @@ export INTERACTIVE_HTML_BOM_NO_DISPLAY=1
 "$KICAD_PYTHON" "$BOM_CSV_PY" "$OUTPUT_PREFIX-bom.xml" "$(pwd)/$OUTPUT_PREFIX-bom.csv"
 
 # Generate HTML BOM
-"$KICAD_PYTHON" "$IBOM_PY" "$FILE_PREFIX.kicad_pcb" --no-browser --checkboxes Placed --dest-dir "Outputs" --name-format "%f-bom" --include-nets  --include-tracks --extra-data-file "$OUTPUT_PREFIX-bom.xml" --highlight-pin1 selected --show-fields "Value,Digikey #" --group-fields "Value,Digikey"
+"$KICAD_PYTHON" "$IBOM_PY" "$FILE_PREFIX.kicad_pcb" --no-browser --checkboxes Placed --dest-dir "Outputs" --name-format "%f-bom" --include-nets  --include-tracks --extra-data-file "$OUTPUT_PREFIX-bom.xml" --highlight-pin1 selected --show-fields "Value,Digikey #" --group-fields "Value,Digikey #"
 
 # Generate Gerber files
 "$KICAD_CLI" pcb export gerbers "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" -l "F.Cu,B.Cu,B.Paste,F.Paste,B.SilkS,F.SilkS,B.Mask,F.Mask,Edge.Cuts"
