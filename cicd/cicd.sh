@@ -63,6 +63,8 @@ rm -f Outputs.tar.gz || true
 rm -rf plugins
 download https://github.com/openscopeproject/InteractiveHtmlBom/releases/download/$IBOM_VERSION/InteractiveHtmlBom.zip InteractiveHtmlBom.zip
 unzip InteractiveHtmlBom.zip
+echo "version = '$IBOM_VERSION'" > InteractiveHtmlBom/version.py
+cat InteractiveHtmlBom/version.py
 mkdir -p plugins
 mv InteractiveHtmlBom plugins/org_openscopeproject_InteractiveHtmlBom
 rm InteractiveHtmlBom.zip
