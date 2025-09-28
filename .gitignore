@@ -18,3 +18,9 @@ Gerbers
 
 _autosave-*
 ~*
+
+# Ignore downloaded cicd files
+*.py
+models/
+old_models/
+plugins/
