@@ -2,13 +2,13 @@
 
 Generated Outputs: https://git-pages.ece.iastate.edu/isu-chip-fab/hardware/
 
-These are all made using KiCAD 7+.
+These are all made using KiCAD 9+.
 
 ## Creating a new project
 
 DO NOT OPEN the template project in KiCAD or commit updates to it.
 
-Instead, duplicate the Template folder and rename the folder 
+Instead, duplicate the Template folder and rename the folder
 and the Template.* files inside to the new project name.
 
 Delete this file in the new project and open it.

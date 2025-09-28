@@ -156,7 +156,8 @@ for i in $PROJECTS; do
 
   zip -r "$i/Outputs/$(basename "$i")-src.zip" "$i" -x "$i/Outputs/" "$i/Outputs/*" "$i/Gerbers/" "$i/Gerbers/*" @
 
-  cp -R "$i/Outputs" "$OUTPUT_DIR/$(basename "$i")"
+  mkdir -p "$OUTPUT_DIR/$(basename "$i")"
+  cp -R "$i/Outputs"/* "$OUTPUT_DIR/$(basename "$i")"
 done
 unset IFS
 
@@ -174,6 +175,7 @@ import json
 from urllib.request import urlopen, urlretrieve, Request
 
 def delete_if_exists():
+  print('Checking for existing packages at https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages?job_token=$CI_JOB_TOKEN&package_name=$PACKAGE_NAME')
   with urlopen('https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages?job_token=$CI_JOB_TOKEN&package_name=$PACKAGE_NAME') as f:
     raw = str(f.read(), encoding='utf-8')
     print(raw)
@@ -183,6 +185,7 @@ def delete_if_exists():
     id = json.loads(raw)[0]['id']
 
   # Delete the package
+  print('Package found, removing...')
   with urlopen(Request(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/{id}?job_token=$CI_JOB_TOKEN', method='DELETE')) as f:
     print(f.read())
 
