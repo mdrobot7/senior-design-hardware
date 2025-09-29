@@ -53,10 +53,10 @@ KICAD_VERSION=$("$KICAD_CLI" -v | cut -f 1,2 -d .)
 echo $KICAD_PLUGINS
 if [ "x$KICAD_PLUGINS" = "x" ] || [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_value.py" ]; then
   KICAD_PLUGINS=/Applications/KiCad/KiCad.app/Contents/SharedSupport/plugins
-  
+
   if [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_value.py" ]; then
     KICAD_PLUGINS=/usr/share/kicad/plugins
-  
+
     if [ ! -f "$KICAD_PLUGINS/bom_csv_grouped_by_value.py" ]; then
       echo "Error: Could not find the KiCad plugin dir with bom_csv_grouped_by_value.py."
       echo "Please set KICAD_PLUGINS variable to the path to the kicad builtin plugins"
@@ -72,10 +72,10 @@ BOM_CSV_PY="$KICAD_PLUGINS/bom_csv_grouped_by_value.py"
 
 if [ "x$KICAD_THIRDPARTY" = "x" ] || [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
   KICAD_THIRDPARTY=~/Documents/KiCad/$KICAD_VERSION/3rdparty
-  
+
   if [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
     KICAD_THIRDPARTY=~/.local/share/kicad/$KICAD_VERSION/3rdparty
-  
+
     if [ ! -d "$KICAD_THIRDPARTY/plugins/org_openscopeproject_InteractiveHtmlBom" ]; then
       echo "Error: Could not find the KiCad thirdparty folder with plugins/org_openscopeproject_InteractiveHtmlBom."
       echo "Please ensure the Interactive HTML Bom plugin is installed or"
@@ -135,7 +135,7 @@ export INTERACTIVE_HTML_BOM_NO_DISPLAY=1
 "$KICAD_PYTHON" "$IBOM_PY" "$FILE_PREFIX.kicad_pcb" --no-browser --checkboxes Placed --dest-dir "Outputs" --name-format "%f-bom" --include-nets  --include-tracks --extra-data-file "$OUTPUT_PREFIX-bom.xml" --highlight-pin1 selected --show-fields "Value,Digikey #" --group-fields "Value,Digikey #"
 
 # Generate Gerber files
-"$KICAD_CLI" pcb export gerbers "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" -l "F.Cu,B.Cu,B.Paste,F.Paste,B.SilkS,F.SilkS,B.Mask,F.Mask,Edge.Cuts"
+"$KICAD_CLI" pcb export gerbers "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/"
 
 # Generate Drill files
 "$KICAD_CLI" pcb export drill "$FILE_PREFIX.kicad_pcb" -o "$GERBER_DIR/" --excellon-separate-th --generate-map --map-format gerberx2
@@ -147,4 +147,4 @@ zip -r - "$GERBER_DIR" > "$OUTPUT_PREFIX-gerbers.zip" 2>/dev/null
 "$KICAD_CLI" pcb export vrml "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-model.wrl"
 
 # Generate PCB Layout PDF
-"$KICAD_CLI" pcb export pdf "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-pcb.pdf" -l "F.Cu,B.Cu"
+"$KICAD_CLI" pcb export pdf "$FILE_PREFIX.kicad_pcb" -o "$OUTPUT_PREFIX-pcb.pdf" -l "*"
