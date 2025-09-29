@@ -190,6 +190,7 @@
         0.0,
         0.1016,
         0.254,
+        0.508,
         0.635,
         1.27
       ],
@@ -524,6 +525,12 @@
     },
     "net_colors": null,
     "netclass_assignments": {
+      "/M0_CS": [
+        "SRAM_IO"
+      ],
+      "/M0_DQSM": [
+        "SRAM_IO"
+      ],
       "/M0_M1_CS": [
         "SRAM_IO"
       ],
@@ -531,6 +538,9 @@
         "SRAM_IO"
       ],
       "/M0_M1_SCK": [
+        "SRAM_IO"
+      ],
+      "/M0_SCK": [
         "SRAM_IO"
       ],
       "/M0_SIO0": [
@@ -545,6 +555,15 @@
       "/M0_SIO3": [
         "SRAM_IO"
       ],
+      "/M1_CS": [
+        "SRAM_IO"
+      ],
+      "/M1_DQSM": [
+        "SRAM_IO"
+      ],
+      "/M1_SCK": [
+        "SRAM_IO"
+      ],
       "/M1_SIO0": [
         "SRAM_IO"
       ],
@@ -557,6 +576,12 @@
       "/M1_SIO3": [
         "SRAM_IO"
       ],
+      "/M2_CS": [
+        "SRAM_IO"
+      ],
+      "/M2_DQSM": [
+        "SRAM_IO"
+      ],
       "/M2_M3_CS": [
         "SRAM_IO"
       ],
@@ -564,6 +589,9 @@
         "SRAM_IO"
       ],
       "/M2_M3_SCK": [
+        "SRAM_IO"
+      ],
+      "/M2_SCK": [
         "SRAM_IO"
       ],
       "/M2_SIO0": [
