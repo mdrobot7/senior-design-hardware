@@ -1,4 +1,4 @@
-KICAD_VERSION=8.0.1
+KICAD_VERSION=9.0.0
 IBOM_VERSION=v2.9.0
 
 set -e
@@ -26,17 +26,18 @@ fetch_models() {
   if [ -d models ]; then
     mv models old_models
   fi
-  
+
   mkdir -p models
-  
+
   IFS=$'\n'
   for pcb in $(find . -name "*.kicad_pcb"); do
     MODELS=$(cat $pcb | grep 'model "${KICAD[0-9]_3DMODEL_DIR}' | sed 's| *(model "${KICAD[0-9]_3DMODEL_DIR}/\(.*\)"|\1|g')
-  
+
     for i in $MODELS; do
+      i=$(echo $i | grep -Eo '\S+')
       if [ ! -f "models/$i" ]; then
         mkdir -p "$(dirname "models/$i")"
-                
+
         if [ -f "old_models/$i" ]; then
           echo "Using $i"
           mv "old_models/$i" "models/$i"
@@ -48,7 +49,7 @@ fetch_models() {
     done
   done
   unset IFS
-  
+
   rm -rf old_models
 }
 
@@ -143,19 +144,20 @@ export KICAD_PLUGINS=$(pwd)
 IFS=$'\n'
 for i in $PROJECTS; do
   echo -e "\n\n****** GENERATING OUTPUTS FOR $i ******\n\n"
-  
+
   # Generate the project hash before creating the Outputs folder
   HASH=$(hash_project "$i")
-  
+
   ./generate_outputs.sh "$i"
   echo $HASH > "$i/Outputs/project_hash"
-  
+
   rm "$i/Outputs/$(basename "$i")-bom.xml"
   cp "$i/README.md" "$i/Outputs/"
-  
+
   zip -r "$i/Outputs/$(basename "$i")-src.zip" "$i" -x "$i/Outputs/" "$i/Outputs/*" "$i/Gerbers/" "$i/Gerbers/*" @
-  
-  cp -R "$i/Outputs" "$OUTPUT_DIR/$(basename "$i")"
+
+  mkdir -p "$OUTPUT_DIR/$(basename "$i")"
+  cp -R "$i/Outputs"/* "$OUTPUT_DIR/$(basename "$i")"
 done
 unset IFS
 
@@ -173,6 +175,7 @@ import json
 from urllib.request import urlopen, urlretrieve, Request
 
 def delete_if_exists():
+  print('Checking for existing packages at https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages?job_token=$CI_JOB_TOKEN&package_name=$PACKAGE_NAME')
   with urlopen('https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages?job_token=$CI_JOB_TOKEN&package_name=$PACKAGE_NAME') as f:
     raw = str(f.read(), encoding='utf-8')
     print(raw)
@@ -180,8 +183,9 @@ def delete_if_exists():
       return
 
     id = json.loads(raw)[0]['id']
-    
+
   # Delete the package
+  print('Package found, removing...')
   with urlopen(Request(f'https://git.ece.iastate.edu/api/v4/projects/$CI_PROJECT_ID/packages/{id}?job_token=$CI_JOB_TOKEN', method='DELETE')) as f:
     print(f.read())
 
