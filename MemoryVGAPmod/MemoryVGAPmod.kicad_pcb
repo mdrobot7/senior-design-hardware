@@ -103896,6 +103896,18 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "JLCJLCJLCJLC"
+		(at 83.947 114.046 90)
+		(layer "F.SilkS")
+		(uuid "548dd621-885f-43f2-a988-fc12b4e3dc5a")
+		(effects
+			(font
+				(size 1.016 1.016)
+				(thickness 0.1524)
+			)
+			(justify left bottom)
+		)
+	)
 	(segment
 		(start 49.0728 79.502)
 		(end 48.4762 80.0986)
